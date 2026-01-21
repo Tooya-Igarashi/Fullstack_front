@@ -1,33 +1,51 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-function App() {
-  const [count, setCount] = useState(0)
+import { createBrowserRouter, RouterProvider } from "react-router";
+// import je components
+import Layout from "./Layout.jsx";
+import Trains from "./Trains.jsx";
+import GetTrains from "./GetTrains.jsx";
+import TrainDetail from "./TrainDetail.jsx";
+// import {useEffect, useState} from "react";
+import Create from "./Create.jsx";
+import Delete from "./Delete.jsx";
+import Edit from "./Edit.jsx";
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+const router = createBrowserRouter([
+    {
+        element: <Layout />,
+        children: [
+            {
+                path: "/",
+                element: <GetTrains />,
+            },
+            // {
+            //     path: "/products",
+            //     element: <Trains />,
+            // },
+
+            {
+                path: "/trains/:id",
+                element: <TrainDetail />,
+            },
+            {
+                path: "/create",
+                element: <Create />,
+            },
+            {
+                path: "/trains/edit/:id",
+                element: <Edit />,
+            },
+            {
+                path: "/delete/:id",
+                element: <Delete />,
+            },
+        ],
+    },
+]);
+
+function App() {
+    return <>
+        <RouterProvider router={router} />
     </>
-  )
 }
 
-export default App
+export default App;
