@@ -8,10 +8,13 @@ import TrainDetail from "./TrainDetail.jsx";
 import Create from "./Create.jsx";
 import Delete from "./Delete.jsx";
 import Edit from "./Edit.jsx";
+import Error from "./Error.jsx";
+import GetPagination from "./GetPagination.jsx";
 
 const router = createBrowserRouter([
     {
         element: <Layout />,
+        errorElement: <Error />,
         children: [
             {
                 path: "/",
@@ -37,6 +40,10 @@ const router = createBrowserRouter([
             {
                 path: "/delete/:id",
                 element: <Delete />,
+            },
+            {
+                path: "/pages",
+                element: <GetPagination />,
             },
         ],
     },

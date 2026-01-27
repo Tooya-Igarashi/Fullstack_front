@@ -19,20 +19,6 @@ function Products({train}) {
                 >
                     Details
                 </Link>
-
-                <Link
-                    to={`/trains/edit/${train.id}`}
-                    className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 font-medium transition-colors duration-200"
-                >
-                    Edit
-                </Link>
-
-                <Link
-                    to={`/delete/${train.id}`}
-                    className="px-4 py-2 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 font-medium transition-colors duration-200"
-                >
-                    Delete
-                </Link>
             </div>
         </div>
     );

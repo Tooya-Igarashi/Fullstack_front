@@ -1,5 +1,4 @@
 import {useEffect, useState} from "react";
-import Note from "./Trains.jsx";
 import Trains from "./Trains.jsx";
 
 function App() {

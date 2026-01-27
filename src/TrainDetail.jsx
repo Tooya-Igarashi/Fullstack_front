@@ -1,4 +1,4 @@
-import {useParams} from "react-router";
+import {Link, useNavigate, useParams} from "react-router";
 import {useEffect, useState} from "react";
 import Trains from "./Trains.jsx";
 function TrainDetail() {
@@ -6,6 +6,7 @@ function TrainDetail() {
 
     const id = params.id;
     const [trains, setTrains] = useState([]);
+    const navigate = useNavigate();
     const getNote = async (id) => {
 
         try {
@@ -15,12 +16,33 @@ function TrainDetail() {
                     Accept: 'application/json'
                 }
             });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
             const data = await response.json();
             console.log(data); //data.items is de array met notities
 
             setTrains(data);
         } catch (error) {
-            console.error('Fout bij het ophalen van notities:', error);
+            console.log("hello")
+            navigate("/not-found");
+        }
+    }
+
+    const deleteData = async (id) => {
+
+        try {
+            const response = await fetch(`http://145.24.237.34:8000/trains/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    Accept: 'application/json'
+                }
+            });
+            navigate("/");
+        } catch (error) {
+            console.error('Item you want to delete does not exist', error);
         }
     }
 
@@ -53,6 +75,18 @@ function TrainDetail() {
                             <span className="font-medium">Model:</span> {trains?.trainModel ?? "No model information available"}
                         </p>
                     </div>
+                    <Link
+                        to={`/trains/edit/${trains.id}`}
+                        className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 font-medium transition-colors duration-200"
+                    >
+                        Edit
+                    </Link>
+                    <button onClick={() => {deleteData(trains.id)}}
+                            className="px-4 py-2 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 font-medium transition-colors duration-200"
+                    >
+                        Delete
+                    </button>
+
                 </div>
             </div>
         </div>

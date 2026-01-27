@@ -52,8 +52,8 @@ function FormComponent() {
 
     async function createTrain() {
         try {
-            const response = await fetch("http://145.24.237.34:8000/trains", {
-                method: "POST",
+            const response = await fetch(`http://145.24.237.34:8000/trains/${id}`, {
+                method: "PUT",
                 headers: {
                     Accept: "application/json",
                     "Content-Type": "application/json",
